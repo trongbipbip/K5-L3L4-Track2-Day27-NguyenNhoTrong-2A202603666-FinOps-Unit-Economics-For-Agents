@@ -64,8 +64,30 @@ def evaluate_cascade(tickets: list[Ticket], threshold: float, human_cost_usd: fl
     - Ticket không được giải quyết đúng: cộng human_cost_usd vào total_cost.
     - cost_per_resolved = total_cost / số ticket resolved (0 resolved -> inf).
     """
-    # TODO 1
-    raise NotImplementedError("TODO 1: evaluate_cascade")
+    resolved = 0
+    escalated = 0
+    total_cost = 0.0
+    for ticket in tickets:
+        total_cost += call_cost(SMALL, ticket.in_tokens, ticket.out_tokens)
+        if ticket.small_confidence >= threshold:
+            correct = ticket.small_correct
+        else:
+            escalated += 1
+            total_cost += call_cost(LARGE, ticket.in_tokens, ticket.out_tokens)
+            correct = ticket.large_correct
+        if correct:
+            resolved += 1
+        else:
+            total_cost += human_cost_usd
+    count = len(tickets)
+    resolution_rate = resolved / count if count else 0.0
+    return {
+        "threshold": threshold,
+        "resolution_rate": resolution_rate,
+        "escalation_rate": escalated / count if count else 0.0,
+        "total_cost": total_cost,
+        "cost_per_resolved": total_cost / resolved if resolved else float("inf"),
+    }
 
 
 def large_only(tickets: list[Ticket], human_cost_usd: float = 0.0) -> dict:
@@ -73,14 +95,27 @@ def large_only(tickets: list[Ticket], human_cost_usd: float = 0.0) -> dict:
 
     Trả về dict cùng key như evaluate_cascade, với threshold=None, escalation_rate=1.0.
     """
-    # TODO 2
-    raise NotImplementedError("TODO 2: large_only")
+    resolved = 0
+    total_cost = 0.0
+    for ticket in tickets:
+        total_cost += call_cost(LARGE, ticket.in_tokens, ticket.out_tokens)
+        if ticket.large_correct:
+            resolved += 1
+        else:
+            total_cost += human_cost_usd
+    count = len(tickets)
+    return {
+        "threshold": None,
+        "resolution_rate": resolved / count if count else 0.0,
+        "escalation_rate": 1.0,
+        "total_cost": total_cost,
+        "cost_per_resolved": total_cost / resolved if resolved else float("inf"),
+    }
 
 
 def sweep(tickets: list[Ticket], thresholds: list[float], human_cost_usd: float = 0.0) -> list[dict]:
     """Gọi evaluate_cascade cho từng ngưỡng, giữ nguyên thứ tự."""
-    # TODO 3
-    raise NotImplementedError("TODO 3: sweep")
+    return [evaluate_cascade(tickets, threshold, human_cost_usd) for threshold in thresholds]
 
 
 def pareto_frontier(results: list[dict]) -> list[dict]:
@@ -90,8 +125,19 @@ def pareto_frontier(results: list[dict]) -> list[dict]:
     và tốt hơn hẳn ở ít nhất một tiêu chí.
     Trả về danh sách sắp xếp theo cost_per_resolved tăng dần.
     """
-    # TODO 4
-    raise NotImplementedError("TODO 4: pareto_frontier")
+    frontier = []
+    for candidate in results:
+        dominated = any(
+            other is not candidate
+            and other["cost_per_resolved"] <= candidate["cost_per_resolved"]
+            and other["resolution_rate"] >= candidate["resolution_rate"]
+            and (other["cost_per_resolved"] < candidate["cost_per_resolved"]
+                 or other["resolution_rate"] > candidate["resolution_rate"])
+            for other in results
+        )
+        if not dominated:
+            frontier.append(candidate)
+    return sorted(frontier, key=lambda result: result["cost_per_resolved"])
 
 
 def choose_threshold(results: list[dict], min_resolution: float) -> dict | None:
@@ -99,8 +145,10 @@ def choose_threshold(results: list[dict], min_resolution: float) -> dict | None:
     resolution_rate >= min_resolution (eval gate). Hoà thì lấy resolution cao hơn.
     Không có kết quả nào qua gate -> None.
     """
-    # TODO 5
-    raise NotImplementedError("TODO 5: choose_threshold")
+    eligible = [result for result in results if result["resolution_rate"] >= min_resolution]
+    if not eligible:
+        return None
+    return min(eligible, key=lambda result: (result["cost_per_resolved"], -result["resolution_rate"]))
 
 
 def write_csv(results: list[dict], path: str) -> None:

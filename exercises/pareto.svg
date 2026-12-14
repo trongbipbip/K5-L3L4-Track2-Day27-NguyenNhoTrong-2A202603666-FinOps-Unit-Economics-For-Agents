@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="590" viewBox="0 0 900 590" role="img" aria-labelledby="title desc">
+  <title id="title">Pareto: chi phí và tỷ lệ giải quyết</title>
+  <desc id="desc">Đường Pareto cho cascade Haiku sang Sonnet ở các threshold 0 đến 1. Gate resolution là 90 phần trăm. Threshold 0.6 đạt 90.5 phần trăm với chi phí 0.00199 USD trên ticket được giải quyết.</desc>
+  <rect width="900" height="590" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#172033">Pareto: chi phí và tỷ lệ giải quyết</text>
+  <text x="450" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#526078">Cascade Haiku → Sonnet · ngưỡng confidence 0.0–1.0</text>
+  <!-- plot: x maps $0–$0.009, y maps 80–100% -->
+  <g stroke="#dce2eb" stroke-width="1">
+    <line x1="95" y1="480" x2="840" y2="480"/><line x1="95" y1="390" x2="840" y2="390"/>
+    <line x1="95" y1="300" x2="840" y2="300"/><line x1="95" y1="210" x2="840" y2="210"/>
+    <line x1="95" y1="120" x2="840" y2="120"/>
+    <line x1="95" y1="120" x2="95" y2="480"/><line x1="177.8" y1="120" x2="177.8" y2="480"/>
+    <line x1="260.6" y1="120" x2="260.6" y2="480"/><line x1="343.3" y1="120" x2="343.3" y2="480"/>
+    <line x1="426.1" y1="120" x2="426.1" y2="480"/><line x1="508.9" y1="120" x2="508.9" y2="480"/>
+    <line x1="591.7" y1="120" x2="591.7" y2="480"/><line x1="674.4" y1="120" x2="674.4" y2="480"/>
+    <line x1="757.2" y1="120" x2="757.2" y2="480"/><line x1="840" y1="120" x2="840" y2="480"/>
+  </g>
+  <line x1="95" y1="300" x2="840" y2="300" stroke="#c27a12" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="833" y="291" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#8a5200">Gate 90%</text>
+  <g font-family="Arial, sans-serif" font-size="12" fill="#526078" text-anchor="end">
+    <text x="84" y="484">80%</text><text x="84" y="394">85%</text><text x="84" y="304">90%</text><text x="84" y="214">95%</text><text x="84" y="124">100%</text>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="11" fill="#526078" text-anchor="middle">
+    <text x="95" y="501">0.000</text><text x="177.8" y="501">0.001</text><text x="260.6" y="501">0.002</text><text x="343.3" y="501">0.003</text><text x="426.1" y="501">0.004</text><text x="508.9" y="501">0.005</text><text x="591.7" y="501">0.006</text><text x="674.4" y="501">0.007</text><text x="757.2" y="501">0.008</text><text x="840" y="501">0.009</text>
+  </g>
+  <line x1="95" y1="120" x2="95" y2="480" stroke="#657187" stroke-width="1.5"/>
+  <line x1="95" y1="480" x2="840" y2="480" stroke="#657187" stroke-width="1.5"/>
+  <text x="467" y="550" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#172033">Cost / resolved ticket (USD)</text>
+  <text x="25" y="300" text-anchor="middle" transform="rotate(-90 25 300)" font-family="Arial, sans-serif" font-size="14" fill="#172033">Tỷ lệ giải quyết</text>
+  <polyline points="135.7,447.6 178.9,395.4 214.8,346.8 260.0,291.0 301.2,231.6 416.4,172.2 608.1,156.0 806.5,150.6" fill="none" stroke="#3569a8" stroke-width="3"/>
+  <g fill="#3569a8" stroke="#ffffff" stroke-width="2">
+    <circle cx="135.7" cy="447.6" r="5"/><circle cx="178.9" cy="395.4" r="5"/><circle cx="214.8" cy="346.8" r="5"/><circle cx="301.2" cy="231.6" r="5"/><circle cx="416.4" cy="172.2" r="5"/><circle cx="608.1" cy="156.0" r="5"/><circle cx="806.5" cy="150.6" r="5"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="11" fill="#334155">
+    <text x="142" y="465">0.0–0.3</text><text x="166" y="382">0.4</text><text x="204" y="337">0.5</text><text x="308" y="226">0.7</text><text x="423" y="167">0.8</text><text x="613" y="151">0.9</text><text x="813" y="146">1.0</text>
+  </g>
+  <circle cx="260.0" cy="291.0" r="9" fill="#c83e4d" stroke="#ffffff" stroke-width="2"/>
+  <text x="271" y="287" font-family="Arial, sans-serif" font-size="12" font-weight="600" fill="#a52d3b">0.6 · 90.5%</text>
+  <g transform="translate(660 78)" font-family="Arial, sans-serif" font-size="11" fill="#334155">
+    <line x1="0" y1="0" x2="25" y2="0" stroke="#3569a8" stroke-width="3"/><circle cx="12" cy="0" r="4" fill="#3569a8"/><text x="32" y="4">Threshold</text>
+    <line x1="130" y1="0" x2="155" y2="0" stroke="#c27a12" stroke-width="2" stroke-dasharray="7 6"/><text x="162" y="4">Gate 90%</text>
+  </g>
+</svg>
